@@ -120,17 +120,18 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // The four extra inner keys are disabled with &none on every layer.
+        // The extra inner key immediately right of G is Left Alt on every layer.
+        // The other three extra inner keys remain disabled with &none.
 
         default_layer {
             display-name = "QWERTY";
             // | TAB |  Q  |  W  |  E  |  R  |  T  | OFF  | OFF  |  Y  |  U  |  I  |  O  |  P  |  Å   |
-            // | ESC |  A  |  S  |  D  |  F  |  G  | OFF  | OFF  |  H  |  J  |  K  |  L  |  Æ  |  Ø   |
+            // | ESC |  A  |  S  |  D  |  F  |  G  | ALT  | OFF  |  H  |  J  |  K  |  L  |  Æ  |  Ø   |
             // |SHFT |  Z  |  X  |  C  |  V  |  B  |             |  N  |  M  |  ,  |  .  |  /  | CTRL |
             //                   | GUI | NUM | SPC |             | ENT | SYM | SHFT |
             bindings = <
                 &kp TAB   &kp Q &kp W &screenshot_e &kp R &kp T &none      &none    &kp Y &kp U  &kp I     &kp O   &kp P    &kp LBKT
-                &kp ESC   &kp A &kp S &kp D &kp F &kp G &none      &none    &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
+                &kp ESC   &kp A &kp S &kp D &kp F &kp G &kp LALT      &none    &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
                 &kp LSHFT &kp Z &kp X &kp C &kp V &kp B                     &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp LCTRL
                                       &kp LGUI &num_layer &kp SPACE          &kp RET &sym_layer &kp RSHFT
             >;
@@ -150,7 +151,7 @@
             // Backspace intentionally exists only on SYMBOL.
             bindings = <
                 &app_switch_tab      &kp N7               &kp N8               &kp N9               &kp LS(DOT)                &none                &none                &none                &none                &none                &none                &none                &none                &trans
-                &kp ESC              &kp N4               &kp N5               &kp N6               &ctrl_option_hold    &bt BT_SEL 4         &none                &none                &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &bt BT_SEL 3         &trans
+                &kp ESC              &kp N4               &kp N5               &kp N6               &ctrl_option_hold    &bt BT_SEL 4         &kp LALT                &none                &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &bt BT_SEL 3         &trans
                 &kp LSHFT            &kp N1               &kp N2               &kp N3               &kp N0               &studio_unlock       &trans               &trans               &trans               &trans               &trans               &kp LCTRL
                 &kp LGUI             &trans               &kp SPACE            &kp RET              &trans               &kp RGUI
             >;
@@ -186,7 +187,7 @@
              */
             bindings = <
                 &app_switch_tab &kp LS(N1)   &kp RA(BSLH)   &kp LS(N3)  &kp LS(RA(N3))   &kp LS(N5)  &none     &none     &kp LS(N8) &kp LS(N9) &kp RA(N8)   &kp RA(N9)   &kp LS(MINUS) &none
-                &kp ESC         &dk_grave     &kp RA(RBKT) &kp LS(N0)  &kp MINUS    &kp FSLH    &none     &none     &kp LS(RA(N8)) &kp BSPC   &kp LA(BSPC) &kp LS(RA(N9))   &kp LS(RA(N7))  &kp RA(I)
+                &kp ESC         &dk_grave     &kp RA(RBKT) &kp LS(N0)  &kp MINUS    &kp FSLH    &kp LALT     &none     &kp LS(RA(N8)) &kp BSPC   &kp LA(BSPC) &kp LS(RA(N9))   &kp LS(RA(N7))  &kp RA(I)
                 &kp LSHFT       &kp GRAVE     &kp LS(GRAVE) &kp LS(N7)  &kp LS(BSLH) &kp LS(N6)                         &kp BSLH   &kp LS(N2) &kp LS(FSLH) &kp LS(DOT)  &kp LS(FSLH)         &kp LCTRL
                                                          &kp LGUI      &trans        &kp SPACE                          &kp RET    &trans     &kp RSHFT
             >;
@@ -207,7 +208,7 @@
              */
             bindings = <
                 &trans               &trans               &trans               &trans               &rgb_ug RGB_TOG      &rgb_ug RGB_EFF      &none                &none                &rgb_ug RGB_EFR      &rgb_ug RGB_BRD      &rgb_ug RGB_BRI      &rgb_ug RGB_SPD      &rgb_ug RGB_SPI      &trans
-                &trans               &bt BT_SEL 0         &bt BT_SEL 1         &bt BT_SEL 2         &trans               &trans               &none                &none                &trans               &kp DEL              &trans               &trans               &trans               &trans
+                &trans               &bt BT_SEL 0         &bt BT_SEL 1         &bt BT_SEL 2         &trans               &trans               &kp LALT                &none                &trans               &kp DEL              &trans               &trans               &trans               &trans
                 &trans               &bt BT_CLR           &rgb_ug RGB_TOG      &sys_reset           &bootloader          &trans               &trans               &trans               &trans               &trans               &trans               &trans
                 &trans               &trans               &trans               &trans               &trans               &trans
             >;
@@ -217,7 +218,7 @@
             display-name = "EXTRA 2";
             bindings = <
                 &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &kp LALT  &none  &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans               &trans &trans &trans
             >;
@@ -227,7 +228,7 @@
             display-name = "EXTRA 3";
             bindings = <
                 &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &kp LALT  &none  &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans               &trans &trans &trans
             >;
@@ -237,7 +238,7 @@
             display-name = "EXTRA 4";
             bindings = <
                 &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &kp LALT  &none  &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans               &trans &trans &trans
             >;
@@ -247,7 +248,7 @@
             display-name = "EXTRA 5";
             bindings = <
                 &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &kp LALT  &none  &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans               &trans &trans &trans
             >;
@@ -257,7 +258,7 @@
             display-name = "EXTRA 6";
             bindings = <
                 &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &none  &none  &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &kp LALT  &none  &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans
                                      &trans &trans &trans               &trans &trans &trans
             >;
