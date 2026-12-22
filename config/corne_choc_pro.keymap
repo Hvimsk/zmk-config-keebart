@@ -50,6 +50,35 @@
             display-name = "Key Toggle Off";
             toggle-mode = "off";
         };
+
+        /* First Tab latches Command; while Command is down, send only Tab.
+         * &kt_on counts every press, but the layer release sends just one
+         * &kt_off, so latching again on each Tab would leave Command stuck.
+         */
+        app_switch_tab: app_switch_tab {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&app_switch_start>, <&kp TAB>;
+            mods = <MOD_LGUI>;
+            keep-mods = <MOD_LGUI>;
+        };
+
+        /* Must be held for two seconds; a shorter press does nothing. */
+        hold_boot: hold_boot {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+            bindings = <&bootloader>, <&none>;
+        };
+
+        hold_bt_clear: hold_bt_clear {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+            bindings = <&bt_clear>, <&none>;
+        };
     };
 
     macros {
@@ -79,8 +108,15 @@
                 <&macro_tap &kt_off LGUI>;
         };
 
-        /* NUMBER/SYMBOL + Tab: keep Command held so Tab can be tapped repeatedly. */
-        app_switch_tab: app_switch_tab {
+        /* Clear the current Bluetooth profile; used through &hold_bt_clear. */
+        bt_clear: bt_clear {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_CLR>;
+        };
+
+        /* First NUMBER/SYMBOL + Tab: latch Command, then Tab. See &app_switch_tab. */
+        app_switch_start: app_switch_start {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <5>;
@@ -147,11 +183,11 @@
             // Right Command is independent of the Left Command Cmd+Tab latch.
             // Tab latches Cmd+Tab; releasing NUM releases latched Left Command.
             // Displaced Bluetooth and maintenance keys are on NUM+SYM.
-            // G and SEMI still select Bluetooth profiles 5 and 4; B still unlocks Studio.
+            // B still unlocks Studio.
             // Backspace intentionally exists only on SYMBOL.
             bindings = <
                 &app_switch_tab      &kp N7               &kp N8               &kp N9               &kp LS(DOT)                &none                &none                &none                &none                &none                &none                &none                &none                &trans
-                &kp ESC              &kp N4               &kp N5               &kp N6               &ctrl_option_hold    &bt BT_SEL 4         &kp LALT                &none                &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &bt BT_SEL 3         &trans
+                &kp ESC              &kp N4               &kp N5               &kp N6               &ctrl_option_hold    &none                &kp LALT                &none                &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &none                &trans
                 &kp LSHFT            &kp N1               &kp N2               &kp N3               &kp N0               &studio_unlock       &trans               &trans               &trans               &trans               &trans               &kp LCTRL
                 &kp LGUI             &trans               &kp SPACE            &kp RET              &trans               &kp RGUI
             >;
@@ -202,14 +238,15 @@
              *   R = toggle RGB       T = next effect
              *   Y = previous effect  U/I = brightness down/up
              *   O/P = speed down/up
-             * A/S/D = Bluetooth profiles 1/2/3; Z = clear current Bluetooth profile.
-             * X = toggle RGB; C = reset; V = bootloader.
+             * A/S/D = Bluetooth profiles 1/2/3; Æ/G = profiles 4/5.
+             * Hold Z for 2 s = clear current Bluetooth profile.
+             * X = toggle RGB; C = reset; hold V for 2 s = bootloader.
              * Everything else falls through to NUMBER/SYMBOL.
              */
             bindings = <
                 &trans               &trans               &trans               &trans               &rgb_ug RGB_TOG      &rgb_ug RGB_EFF      &none                &none                &rgb_ug RGB_EFR      &rgb_ug RGB_BRD      &rgb_ug RGB_BRI      &rgb_ug RGB_SPD      &rgb_ug RGB_SPI      &trans
-                &trans               &bt BT_SEL 0         &bt BT_SEL 1         &bt BT_SEL 2         &trans               &trans               &kp LALT                &none                &trans               &kp DEL              &trans               &trans               &trans               &trans
-                &trans               &bt BT_CLR           &rgb_ug RGB_TOG      &sys_reset           &bootloader          &trans               &trans               &trans               &trans               &trans               &trans               &trans
+                &trans               &bt BT_SEL 0         &bt BT_SEL 1         &bt BT_SEL 2         &trans               &bt BT_SEL 4         &kp LALT                &none                &trans               &kp DEL              &trans               &trans               &bt BT_SEL 3             &trans
+                &trans               &hold_bt_clear 0 0   &rgb_ug RGB_TOG      &sys_reset           &hold_boot 0 0          &trans               &trans               &trans               &trans               &trans               &trans               &trans
                 &trans               &trans               &trans               &trans               &trans               &trans
             >;
         };
